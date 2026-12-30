@@ -22,14 +22,18 @@ import project_19.JOB_generator;
 
 network System
 {
+    @display("bgb=462,140");
     submodules:
-        CPU: CPU_module;
-        IO: IO_module;
+        CPU: CPU_module {
+            @display("p=176,69;is=vl");
+        }
+        IO: IO_module {
+            @display("p=381,85");
+        }
         GEN: JOB_generator;
-
     connections: //per ora non ho messo delay, poi ci pensiamo
-		GEN.out --> CPU.in;
-		CPU.out --> IO.in;
-		IO.out --> CPU.in;
+        GEN.out --> CPU.in;
+        CPU.out --> IO.in;
+        IO.out --> CPU.in;
 
 }

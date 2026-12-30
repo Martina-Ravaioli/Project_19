@@ -26,7 +26,7 @@ module CPU_module
       output out;
 
     submodules:
-        scheduler: CPU_scheduler{ N = parent.N; };
+        scheduler: CPU_scheduler;
         processors[N]: Processor;
 
     connections:

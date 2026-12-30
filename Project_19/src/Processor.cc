@@ -26,7 +26,11 @@ void Processor::initialize()
 
 void Processor::handleMessage(cMessage *msg)
 {
-    // TODO - Generated method body
+    if(enable_delay){
+        //precessa con delay
+    } else {
+
+    }
 }
 
 } //namespace

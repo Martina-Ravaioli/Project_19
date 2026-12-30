@@ -22,9 +22,7 @@ using namespace omnetpp;
 
 namespace project_19 {
 
-/**
- * TODO - Generated class
- */
+
 class Processor : public cSimpleModule
 {
   protected:

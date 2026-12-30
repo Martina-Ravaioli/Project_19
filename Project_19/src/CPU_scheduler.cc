@@ -24,7 +24,7 @@ Define_Module(CPU_scheduler);
 
 void CPU_scheduler::initialize()
 {
-        N = par("N");
+        N = getParentModule()->par("N");
         processor_business.assign(N, false);
 }
 
