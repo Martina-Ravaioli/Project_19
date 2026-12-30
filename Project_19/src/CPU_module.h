@@ -20,11 +20,9 @@
 
 using namespace omnetpp;
 
-namespace priject_19 {
+namespace project_19 {
 
-/**
- * TODO - Generated class
- */
+
 class CPU_module : public cSimpleModule
 {
   protected:
@@ -32,6 +30,6 @@ class CPU_module : public cSimpleModule
     virtual void handleMessage(cMessage *msg) override;
 };
 
-} //namespace
+}
 
 #endif

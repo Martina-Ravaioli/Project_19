@@ -13,16 +13,14 @@
 // along with this program.  If not, see http://www.gnu.org/licenses/.
 //
 
-package priject_19.simulations;
+package project_19.simulations;
 
-import priject_19.IO_module;
-import priject_19.CPU_module;
-import priject_19.JOB_generator;
+import project_19.IO_module;
+import project_19.CPU_module;
+import project_19.JOB_generator;
 
-//
-// Two instances (tic and toc) of Txc connected.
-//
-network Tictoc
+
+network System
 {
     submodules:
         CPU: CPU_module;

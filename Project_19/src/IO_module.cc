@@ -15,7 +15,7 @@
 
 #include "IO_module.h"
 
-namespace priject_19 {
+namespace project_19 {
 
 Define_Module(IO_module);
 

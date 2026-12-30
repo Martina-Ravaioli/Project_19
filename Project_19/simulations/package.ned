@@ -1,4 +1,4 @@
 // designate the NED package of this folder
-package priject_19.simulations;
+package project_19.simulations;
 
 @license(LGPL);

@@ -13,7 +13,7 @@
 // along with this program.  If not, see http://www.gnu.org/licenses/.
 //
 
-package priject_19;
+package project_19;
 
 //
 // TODO auto-generated module
@@ -21,7 +21,7 @@ package priject_19;
 simple CPU_module
 {
     parameters:
-      //TODO
+
     gates:
       input in;
       output out;

@@ -20,7 +20,7 @@
 
 using namespace omnetpp;
 
-namespace priject_19 {
+namespace project_19 {
 
 /**
  * TODO - Generated class

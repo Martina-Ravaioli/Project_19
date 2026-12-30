@@ -13,7 +13,7 @@
 // along with this program.  If not, see http://www.gnu.org/licenses/.
 //
 
-package priject_19;
+package project_19;
 
 simple IO_module
 {

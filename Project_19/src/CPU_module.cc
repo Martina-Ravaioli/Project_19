@@ -14,8 +14,11 @@
 // 
 
 #include "CPU_module.h"
+#include "IO_process_m.h"
+#include "CPU_process_m.h"
 
-namespace priject_19 {
+
+namespace project_19 {
 
 Define_Module(CPU_module);
 
@@ -24,9 +27,20 @@ void CPU_module::initialize()
     // TODO - Generated method body
 }
 
+//dynamic_cast<type*>(var) è la funzione nativa c++ usata in check_and_cast, la differenza è che
+//se il tipo non coincide, invece di lanciare un runtime error e bloccare la simulazione ritorna un nullpointer
+//più comodo per l'utilizzo nell'if altrimenti avrei dovuto fare il check tramite nome nella condizione e il cast dentro il blocco di codice
 void CPU_module::handleMessage(cMessage *msg)
 {
-    // TODO - Generated method body
+    if (auto *ioProc = dynamic_cast<IO_process*>(msg)) {
+            //handleIOProcess(ioProc);
+        }
+        else if (auto *cpuProc = dynamic_cast<CPU_process*>(msg)) {
+            //handleCPUProcess(cpuProc);
+        }
+        else {
+            throw cRuntimeError("Tipo di messaggio non riconosciuto: %s", msg->getName());
+        }
 }
 
-} //namespace
+}

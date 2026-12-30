@@ -15,7 +15,7 @@
 
 #include "JOB_generator.h"
 
-namespace priject_19 {
+namespace project_19 {
 
 Define_Module(JOB_generator);
 
