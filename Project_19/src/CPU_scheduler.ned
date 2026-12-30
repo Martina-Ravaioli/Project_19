@@ -20,6 +20,8 @@ simple CPU_scheduler
 {
     parameters:
         int N = default(1);
+        @signal[service_time](type=long);
+        @statistic[mean_service_time](source=service_time; record=mean);
         @signal[waiting_time](type=long);
         @statistic[mean_waiting_time](source=waiting_time; record=mean);
 

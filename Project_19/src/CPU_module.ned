@@ -19,9 +19,6 @@ package project_19;
 module CPU_module
 {
     parameters:
-        @signal[service_time](type=long);
-        @statistic[mean_service_time](source=service_time; record=mean);
-        int job_num=default(0);
         int N=default(1); //numero di processori
 
     gates:

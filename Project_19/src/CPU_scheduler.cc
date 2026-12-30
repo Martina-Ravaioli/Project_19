@@ -14,7 +14,9 @@
 // 
 
 #include "CPU_scheduler.h"
+#include "Process_m.h"
 #include <numeric>
+#include <cstring>
 
 namespace project_19 {
 
@@ -38,7 +40,16 @@ void CPU_scheduler::handleMessage(cMessage *msg)
                 //mandi il processo al processore libero
             }
         } else { //se viene dai processori (ha due gate)
-            //elimini il messaggio e prendi un evento dalla queue
+            if(processo->getBurst_executed()==processo->getTot_burst())
+                {
+                    //il processo può uscire (delete) e si salva il turn around time (sim time - creation time)
+                    //si libera il processore idx = msg->getArrivalGate()->getIndex() mettendo false nel vettore
+                    //poi prendi un evento dalla queue salvando il waiting time
+                    //(sim time - last entered queue/creation time dipende da se IO o CPU bound)
+
+                }else{
+                    //da mandare attraverso to_CPU che va a IO
+                }
         }
     }else {
         throw cRuntimeError("Messaggio non riconosciuto: %s", msg->getName());
@@ -48,7 +59,7 @@ void CPU_scheduler::handleMessage(cMessage *msg)
 int CPU_scheduler::free_processor_index()
 {
     for (int i = 0; i < (int)processor_business.size(); i++) {
-        if (!processor_buisiness[i]) {
+        if (!processor_business[i]) {
             return i;
         }
     }
