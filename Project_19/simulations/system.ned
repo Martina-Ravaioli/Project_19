@@ -30,7 +30,9 @@ network System
         IO: IO_module {
             @display("p=381,85");
         }
-        GEN: JOB_generator;
+        GEN: JOB_generator {
+            @display("p=59,46.8");
+        }
     connections: //per ora non ho messo delay, poi ci pensiamo
         GEN.out --> CPU.in;
         CPU.out --> IO.in;
