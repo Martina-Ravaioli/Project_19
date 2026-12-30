@@ -12,11 +12,11 @@
 // You should have received a copy of the GNU Lesser General Public License
 // along with this program.  If not, see http://www.gnu.org/licenses/.
 // 
-
 #ifndef __PROJECT_19_IO_MODULE_H_
 #define __PROJECT_19_IO_MODULE_H_
 
 #include <omnetpp.h>
+#include "IO_process_m.h"
 
 using namespace omnetpp;
 
@@ -35,6 +35,9 @@ class IO_module : public cSimpleModule
     virtual void initialize() override;
     virtual void handleMessage(cMessage *msg) override;
     virtual void finish() override;
+
+  public:
+    IO_module();
 };
 
 } //namespace

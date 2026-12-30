@@ -45,13 +45,13 @@ void IO_module::handleNewProcess(IO_process *proc){
     // Se è l'unico processo in coda va in esecuzione
     if(queue.getLength()==1){
         service_timer = new cMessage("IO_Service_Time");
-        scheduleAt(simtime()+proc->IO_Service_Time, service_timer);
+        scheduleAt(simTime()+proc->getIO_service_time(), service_timer);
     }
 }
 
 // Questa funzione estrae i processi completati e li inoltra al gate in uscita
 void IO_module::handleEndBurst(){
-    IO_process* proc = queue.pop();
+    IO_process* proc = check_and_cast<IO_process*>(queue.pop());
     send(proc, "out");
     // elimino il vecchio messaggio
     delete service_timer;
@@ -60,14 +60,14 @@ void IO_module::handleEndBurst(){
     // Se ci sono altri processi in coda mando il prossimo in esecuzione
     if(queue.getLength()!=0){
         service_timer = new cMessage("IO_Service_Time");
-        scheduleAt(simtime()+proc->IO_Service_Time, service_timer);
+        scheduleAt(simTime()+proc->getIO_service_time(), service_timer);
     }
 }
 
 void IO_module::finish(){
     cancelAndDelete(service_timer);
     while(!queue.isEmpty()){
-        cMessage *msg=queue.pop();
+        cMessage *msg=dynamic_cast<cMessage*>(queue.pop());
         delete msg;
     }
 }
