@@ -225,32 +225,19 @@ IO_process& IO_process::operator=(const IO_process& other)
 
 void IO_process::copy(const IO_process& other)
 {
-    this->burst_number = other.burst_number;
     this->IO_service_time = other.IO_service_time;
 }
 
 void IO_process::parsimPack(omnetpp::cCommBuffer *b) const
 {
     ::project_19::Process::parsimPack(b);
-    doParsimPacking(b,this->burst_number);
     doParsimPacking(b,this->IO_service_time);
 }
 
 void IO_process::parsimUnpack(omnetpp::cCommBuffer *b)
 {
     ::project_19::Process::parsimUnpack(b);
-    doParsimUnpacking(b,this->burst_number);
     doParsimUnpacking(b,this->IO_service_time);
-}
-
-int IO_process::getBurst_number() const
-{
-    return this->burst_number;
-}
-
-void IO_process::setBurst_number(int burst_number)
-{
-    this->burst_number = burst_number;
 }
 
 double IO_process::getIO_service_time() const
@@ -268,7 +255,6 @@ class IO_processDescriptor : public omnetpp::cClassDescriptor
   private:
     mutable const char **propertyNames;
     enum FieldConstants {
-        FIELD_burst_number,
         FIELD_IO_service_time,
     };
   public:
@@ -351,7 +337,7 @@ void IO_processDescriptor::setValueAsString(omnetpp::any_ptr object, const char 
 int IO_processDescriptor::getFieldCount() const
 {
     omnetpp::cClassDescriptor *base = getBaseClassDescriptor();
-    return base ? 2+base->getFieldCount() : 2;
+    return base ? 1+base->getFieldCount() : 1;
 }
 
 unsigned int IO_processDescriptor::getFieldTypeFlags(int field) const
@@ -363,10 +349,9 @@ unsigned int IO_processDescriptor::getFieldTypeFlags(int field) const
         field -= base->getFieldCount();
     }
     static unsigned int fieldTypeFlags[] = {
-        FD_ISEDITABLE,    // FIELD_burst_number
         FD_ISEDITABLE,    // FIELD_IO_service_time
     };
-    return (field >= 0 && field < 2) ? fieldTypeFlags[field] : 0;
+    return (field >= 0 && field < 1) ? fieldTypeFlags[field] : 0;
 }
 
 const char *IO_processDescriptor::getFieldName(int field) const
@@ -378,18 +363,16 @@ const char *IO_processDescriptor::getFieldName(int field) const
         field -= base->getFieldCount();
     }
     static const char *fieldNames[] = {
-        "burst_number",
         "IO_service_time",
     };
-    return (field >= 0 && field < 2) ? fieldNames[field] : nullptr;
+    return (field >= 0 && field < 1) ? fieldNames[field] : nullptr;
 }
 
 int IO_processDescriptor::findField(const char *fieldName) const
 {
     omnetpp::cClassDescriptor *base = getBaseClassDescriptor();
     int baseIndex = base ? base->getFieldCount() : 0;
-    if (strcmp(fieldName, "burst_number") == 0) return baseIndex + 0;
-    if (strcmp(fieldName, "IO_service_time") == 0) return baseIndex + 1;
+    if (strcmp(fieldName, "IO_service_time") == 0) return baseIndex + 0;
     return base ? base->findField(fieldName) : -1;
 }
 
@@ -402,10 +385,9 @@ const char *IO_processDescriptor::getFieldTypeString(int field) const
         field -= base->getFieldCount();
     }
     static const char *fieldTypeStrings[] = {
-        "int",    // FIELD_burst_number
         "double",    // FIELD_IO_service_time
     };
-    return (field >= 0 && field < 2) ? fieldTypeStrings[field] : nullptr;
+    return (field >= 0 && field < 1) ? fieldTypeStrings[field] : nullptr;
 }
 
 const char **IO_processDescriptor::getFieldPropertyNames(int field) const
@@ -488,7 +470,6 @@ std::string IO_processDescriptor::getFieldValueAsString(omnetpp::any_ptr object,
     }
     IO_process *pp = omnetpp::fromAnyPtr<IO_process>(object); (void)pp;
     switch (field) {
-        case FIELD_burst_number: return long2string(pp->getBurst_number());
         case FIELD_IO_service_time: return double2string(pp->getIO_service_time());
         default: return "";
     }
@@ -506,7 +487,6 @@ void IO_processDescriptor::setFieldValueAsString(omnetpp::any_ptr object, int fi
     }
     IO_process *pp = omnetpp::fromAnyPtr<IO_process>(object); (void)pp;
     switch (field) {
-        case FIELD_burst_number: pp->setBurst_number(string2long(value)); break;
         case FIELD_IO_service_time: pp->setIO_service_time(string2double(value)); break;
         default: throw omnetpp::cRuntimeError("Cannot set field %d of class 'IO_process'", field);
     }
@@ -522,7 +502,6 @@ omnetpp::cValue IO_processDescriptor::getFieldValue(omnetpp::any_ptr object, int
     }
     IO_process *pp = omnetpp::fromAnyPtr<IO_process>(object); (void)pp;
     switch (field) {
-        case FIELD_burst_number: return pp->getBurst_number();
         case FIELD_IO_service_time: return pp->getIO_service_time();
         default: throw omnetpp::cRuntimeError("Cannot return field %d of class 'IO_process' as cValue -- field index out of range?", field);
     }
@@ -540,7 +519,6 @@ void IO_processDescriptor::setFieldValue(omnetpp::any_ptr object, int field, int
     }
     IO_process *pp = omnetpp::fromAnyPtr<IO_process>(object); (void)pp;
     switch (field) {
-        case FIELD_burst_number: pp->setBurst_number(omnetpp::checked_int_cast<int>(value.intValue())); break;
         case FIELD_IO_service_time: pp->setIO_service_time(value.doubleValue()); break;
         default: throw omnetpp::cRuntimeError("Cannot set field %d of class 'IO_process'", field);
     }

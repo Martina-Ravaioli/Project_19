@@ -33,6 +33,7 @@ namespace project_19 {
  * {
  *     string source;
  *     double burst_duration;
+ *     int burst_executed;
  *     double creation_time;
  * }
  * </pre>
@@ -42,6 +43,7 @@ class Process : public ::omnetpp::cMessage
   protected:
     ::omnetpp::opp_string source;
     double burst_duration = 0;
+    int burst_executed = 0;
     double creation_time = 0;
 
   private:
@@ -64,6 +66,9 @@ class Process : public ::omnetpp::cMessage
 
     virtual double getBurst_duration() const;
     virtual void setBurst_duration(double burst_duration);
+
+    virtual int getBurst_executed() const;
+    virtual void setBurst_executed(int burst_executed);
 
     virtual double getCreation_time() const;
     virtual void setCreation_time(double creation_time);

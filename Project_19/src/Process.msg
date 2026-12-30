@@ -18,6 +18,7 @@ namespace project_19;
 message Process {
     string source;
     double burst_duration;
+ 	int burst_executed;
     double creation_time;
 }
 

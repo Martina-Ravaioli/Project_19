@@ -15,14 +15,33 @@
 
 package project_19;
 
-//
-// TODO auto-generated module
-//
-simple CPU_module
+
+module CPU_module
 {
     parameters:
+        @signal[service_time](type=long);
+        @statistic[mean_service_time](source=service_time; record=mean);
+        @signal[waiting_time](type=long);
+        @statistic[mean_waiting_time](source=waiting_time; record=mean);
+        int job_num;
+        int core_number;
 
     gates:
       input in;
       output out;
+
+    submodules:
+        scheduler: CPU_scheduler;
+        processori[N]: Processor;
+
+    connections:
+        in --> scheduler.in_CPU;
+        scheduler.out_CPU --> out;
+        for i=0..N-1
+        {
+            scheduler.out_processori --> processori[i].in;
+			processori[i].out --> scheduler.in_processori;
+
+        }
+
 }

@@ -33,7 +33,6 @@ namespace project_19 {
  * <pre>
  * message IO_process extends Process
  * {
- *     int burst_number;
  *     double IO_service_time;
  * }
  * </pre>
@@ -41,7 +40,6 @@ namespace project_19 {
 class IO_process : public ::project_19::Process
 {
   protected:
-    int burst_number = 0;
     double IO_service_time = 0;
 
   private:
@@ -58,9 +56,6 @@ class IO_process : public ::project_19::Process
     virtual IO_process *dup() const override {return new IO_process(*this);}
     virtual void parsimPack(omnetpp::cCommBuffer *b) const override;
     virtual void parsimUnpack(omnetpp::cCommBuffer *b) override;
-
-    virtual int getBurst_number() const;
-    virtual void setBurst_number(int burst_number);
 
     virtual double getIO_service_time() const;
     virtual void setIO_service_time(double IO_service_time);

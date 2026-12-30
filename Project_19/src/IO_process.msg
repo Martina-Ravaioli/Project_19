@@ -19,7 +19,6 @@ import Process;
 namespace project_19;
 
 
-message IO_process extends Process {
- 	int burst_number; 
+message IO_process extends Process { 
  	double IO_service_time;  
 }
