@@ -31,7 +31,7 @@ namespace project_19 {
 /**
  * Class generated from <tt>CPU_process.msg:21</tt> by opp_msgtool.
  * <pre>
- * message CPU_process extends Process
+ * packet CPU_process extends Process
  * {
  * }
  * </pre>

@@ -27,6 +27,12 @@ namespace project_19 {
  */
 class CPU_scheduler : public cSimpleModule
 {
+
+    std::vector<bool> processor_business; //true se occupato, false se libero
+    cQueue process_queue;
+
+    int free_processor_index();
+
   protected:
     virtual void initialize() override;
     virtual void handleMessage(cMessage *msg) override;

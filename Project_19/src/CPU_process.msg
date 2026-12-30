@@ -18,6 +18,6 @@ import Process;
 namespace project_19;
 
 
-message CPU_process extends Process {
+packet CPU_process extends Process {
     
 }

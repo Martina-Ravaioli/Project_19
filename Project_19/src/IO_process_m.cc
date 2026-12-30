@@ -226,18 +226,21 @@ IO_process& IO_process::operator=(const IO_process& other)
 void IO_process::copy(const IO_process& other)
 {
     this->IO_service_time = other.IO_service_time;
+    this->last_entered_queue_time = other.last_entered_queue_time;
 }
 
 void IO_process::parsimPack(omnetpp::cCommBuffer *b) const
 {
     ::project_19::Process::parsimPack(b);
     doParsimPacking(b,this->IO_service_time);
+    doParsimPacking(b,this->last_entered_queue_time);
 }
 
 void IO_process::parsimUnpack(omnetpp::cCommBuffer *b)
 {
     ::project_19::Process::parsimUnpack(b);
     doParsimUnpacking(b,this->IO_service_time);
+    doParsimUnpacking(b,this->last_entered_queue_time);
 }
 
 double IO_process::getIO_service_time() const
@@ -250,12 +253,23 @@ void IO_process::setIO_service_time(double IO_service_time)
     this->IO_service_time = IO_service_time;
 }
 
+double IO_process::getLast_entered_queue_time() const
+{
+    return this->last_entered_queue_time;
+}
+
+void IO_process::setLast_entered_queue_time(double last_entered_queue_time)
+{
+    this->last_entered_queue_time = last_entered_queue_time;
+}
+
 class IO_processDescriptor : public omnetpp::cClassDescriptor
 {
   private:
     mutable const char **propertyNames;
     enum FieldConstants {
         FIELD_IO_service_time,
+        FIELD_last_entered_queue_time,
     };
   public:
     IO_processDescriptor();
@@ -337,7 +351,7 @@ void IO_processDescriptor::setValueAsString(omnetpp::any_ptr object, const char 
 int IO_processDescriptor::getFieldCount() const
 {
     omnetpp::cClassDescriptor *base = getBaseClassDescriptor();
-    return base ? 1+base->getFieldCount() : 1;
+    return base ? 2+base->getFieldCount() : 2;
 }
 
 unsigned int IO_processDescriptor::getFieldTypeFlags(int field) const
@@ -350,8 +364,9 @@ unsigned int IO_processDescriptor::getFieldTypeFlags(int field) const
     }
     static unsigned int fieldTypeFlags[] = {
         FD_ISEDITABLE,    // FIELD_IO_service_time
+        FD_ISEDITABLE,    // FIELD_last_entered_queue_time
     };
-    return (field >= 0 && field < 1) ? fieldTypeFlags[field] : 0;
+    return (field >= 0 && field < 2) ? fieldTypeFlags[field] : 0;
 }
 
 const char *IO_processDescriptor::getFieldName(int field) const
@@ -364,8 +379,9 @@ const char *IO_processDescriptor::getFieldName(int field) const
     }
     static const char *fieldNames[] = {
         "IO_service_time",
+        "last_entered_queue_time",
     };
-    return (field >= 0 && field < 1) ? fieldNames[field] : nullptr;
+    return (field >= 0 && field < 2) ? fieldNames[field] : nullptr;
 }
 
 int IO_processDescriptor::findField(const char *fieldName) const
@@ -373,6 +389,7 @@ int IO_processDescriptor::findField(const char *fieldName) const
     omnetpp::cClassDescriptor *base = getBaseClassDescriptor();
     int baseIndex = base ? base->getFieldCount() : 0;
     if (strcmp(fieldName, "IO_service_time") == 0) return baseIndex + 0;
+    if (strcmp(fieldName, "last_entered_queue_time") == 0) return baseIndex + 1;
     return base ? base->findField(fieldName) : -1;
 }
 
@@ -386,8 +403,9 @@ const char *IO_processDescriptor::getFieldTypeString(int field) const
     }
     static const char *fieldTypeStrings[] = {
         "double",    // FIELD_IO_service_time
+        "double",    // FIELD_last_entered_queue_time
     };
-    return (field >= 0 && field < 1) ? fieldTypeStrings[field] : nullptr;
+    return (field >= 0 && field < 2) ? fieldTypeStrings[field] : nullptr;
 }
 
 const char **IO_processDescriptor::getFieldPropertyNames(int field) const
@@ -471,6 +489,7 @@ std::string IO_processDescriptor::getFieldValueAsString(omnetpp::any_ptr object,
     IO_process *pp = omnetpp::fromAnyPtr<IO_process>(object); (void)pp;
     switch (field) {
         case FIELD_IO_service_time: return double2string(pp->getIO_service_time());
+        case FIELD_last_entered_queue_time: return double2string(pp->getLast_entered_queue_time());
         default: return "";
     }
 }
@@ -488,6 +507,7 @@ void IO_processDescriptor::setFieldValueAsString(omnetpp::any_ptr object, int fi
     IO_process *pp = omnetpp::fromAnyPtr<IO_process>(object); (void)pp;
     switch (field) {
         case FIELD_IO_service_time: pp->setIO_service_time(string2double(value)); break;
+        case FIELD_last_entered_queue_time: pp->setLast_entered_queue_time(string2double(value)); break;
         default: throw omnetpp::cRuntimeError("Cannot set field %d of class 'IO_process'", field);
     }
 }
@@ -503,6 +523,7 @@ omnetpp::cValue IO_processDescriptor::getFieldValue(omnetpp::any_ptr object, int
     IO_process *pp = omnetpp::fromAnyPtr<IO_process>(object); (void)pp;
     switch (field) {
         case FIELD_IO_service_time: return pp->getIO_service_time();
+        case FIELD_last_entered_queue_time: return pp->getLast_entered_queue_time();
         default: throw omnetpp::cRuntimeError("Cannot return field %d of class 'IO_process' as cValue -- field index out of range?", field);
     }
 }
@@ -520,6 +541,7 @@ void IO_processDescriptor::setFieldValue(omnetpp::any_ptr object, int field, int
     IO_process *pp = omnetpp::fromAnyPtr<IO_process>(object); (void)pp;
     switch (field) {
         case FIELD_IO_service_time: pp->setIO_service_time(value.doubleValue()); break;
+        case FIELD_last_entered_queue_time: pp->setLast_entered_queue_time(value.doubleValue()); break;
         default: throw omnetpp::cRuntimeError("Cannot set field %d of class 'IO_process'", field);
     }
 }

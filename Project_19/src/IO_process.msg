@@ -19,6 +19,7 @@ import Process;
 namespace project_19;
 
 
-message IO_process extends Process { 
- 	double IO_service_time;  
+packet IO_process extends Process { 
+ 	double IO_service_time; 
+ 	double last_entered_queue_time; 
 }

@@ -32,15 +32,21 @@ void CPU_module::initialize()
 //più comodo per l'utilizzo nell'if altrimenti avrei dovuto fare il check tramite nome nella condizione e il cast dentro il blocco di codice
 void CPU_module::handleMessage(cMessage *msg)
 {
-    if (auto *ioProc = dynamic_cast<IO_process*>(msg)) {
-            //handleIOProcess(ioProc);
+    if(auto *processo = dynamic_cast<Process*>(msg)){
+        if(processo->getSenderGate()->getBaseName()== "to_CPU"){ //se arriva dal gate to_CPU dello scheduler
+            if(processo->getBurst_executed()==processo->getTot_burst())
+            {
+                //il processo può uscire (delete) e si salva il turn around time (sim time - creation time)
+
+            }else{
+                //da mandare a IO
+            }
+        }else{
+            //mandare a scheduler
         }
-        else if (auto *cpuProc = dynamic_cast<CPU_process*>(msg)) {
-            //handleCPUProcess(cpuProc);
-        }
-        else {
-            throw cRuntimeError("Tipo di messaggio non riconosciuto: %s", msg->getName());
-        }
+    }else {
+        throw cRuntimeError("Tipo di messaggio non riconosciuto: %s", msg->getName());
+    }
 }
 
 }

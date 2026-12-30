@@ -21,10 +21,8 @@ module CPU_module
     parameters:
         @signal[service_time](type=long);
         @statistic[mean_service_time](source=service_time; record=mean);
-        @signal[waiting_time](type=long);
-        @statistic[mean_waiting_time](source=waiting_time; record=mean);
-        int job_num;
-        int core_number;
+        int job_num=default(0);
+        int N=default(1); //numero di processori
 
     gates:
       input in;
@@ -32,15 +30,15 @@ module CPU_module
 
     submodules:
         scheduler: CPU_scheduler;
-        processori[N]: Processor;
+        processors[N]: Processor;
 
     connections:
-        in --> scheduler.in_CPU;
-        scheduler.out_CPU --> out;
+        in --> scheduler.from_CPU;
+        scheduler.to_CPU --> out;
         for i=0..N-1
         {
-            scheduler.out_processori --> processori[i].in;
-			processori[i].out --> scheduler.in_processori;
+            scheduler.to_processors --> processors[i].in;
+			processors[i].out --> scheduler.from_processors;
 
         }
 

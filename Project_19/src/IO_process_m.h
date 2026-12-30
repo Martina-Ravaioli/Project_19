@@ -31,9 +31,10 @@ namespace project_19 {
 /**
  * Class generated from <tt>IO_process.msg:22</tt> by opp_msgtool.
  * <pre>
- * message IO_process extends Process
+ * packet IO_process extends Process
  * {
  *     double IO_service_time;
+ *     double last_entered_queue_time;
  * }
  * </pre>
  */
@@ -41,6 +42,7 @@ class IO_process : public ::project_19::Process
 {
   protected:
     double IO_service_time = 0;
+    double last_entered_queue_time = 0;
 
   private:
     void copy(const IO_process& other);
@@ -59,6 +61,9 @@ class IO_process : public ::project_19::Process
 
     virtual double getIO_service_time() const;
     virtual void setIO_service_time(double IO_service_time);
+
+    virtual double getLast_entered_queue_time() const;
+    virtual void setLast_entered_queue_time(double last_entered_queue_time);
 };
 
 inline void doParsimPacking(omnetpp::cCommBuffer *b, const IO_process& obj) {obj.parsimPack(b);}

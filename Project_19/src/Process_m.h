@@ -29,21 +29,23 @@ namespace project_19 {
 /**
  * Class generated from <tt>Process.msg:18</tt> by opp_msgtool.
  * <pre>
- * message Process
+ * packet Process
  * {
  *     string source;
  *     double burst_duration;
  *     int burst_executed;
+ *     int tot_burst;
  *     double creation_time;
  * }
  * </pre>
  */
-class Process : public ::omnetpp::cMessage
+class Process : public ::omnetpp::cPacket
 {
   protected:
     ::omnetpp::opp_string source;
     double burst_duration = 0;
     int burst_executed = 0;
+    int tot_burst = 0;
     double creation_time = 0;
 
   private:
@@ -69,6 +71,9 @@ class Process : public ::omnetpp::cMessage
 
     virtual int getBurst_executed() const;
     virtual void setBurst_executed(int burst_executed);
+
+    virtual int getTot_burst() const;
+    virtual void setTot_burst(int tot_burst);
 
     virtual double getCreation_time() const;
     virtual void setCreation_time(double creation_time);

@@ -19,11 +19,13 @@ package project_19;
 simple CPU_scheduler
 {
     parameters:
-        int core_number;
+        int N = default(1);
+        @signal[waiting_time](type=long);
+        @statistic[mean_waiting_time](source=waiting_time; record=mean);
 
     gates:
-        input in_processori;
-        output out_processori;
-        input in_CPU;
-        output out_CPU;
+        input from_processors;
+        output to_processors;
+        input from_CPU;
+        output to_CPU;
 }

@@ -15,10 +15,11 @@
 
 namespace project_19;
 
-message Process {
+packet Process {
     string source;
     double burst_duration;
  	int burst_executed;
+ 	int tot_burst;
     double creation_time;
 }
 
