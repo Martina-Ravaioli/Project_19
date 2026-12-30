@@ -22,14 +22,19 @@ using namespace omnetpp;
 
 namespace project_19 {
 
-/**
- * TODO - Generated class
- */
 class IO_module : public cSimpleModule
 {
+  private:
+    cQueue queue;
+    cMessage *service_timer;
+
+    void handleNewProcess(IO_process *proc);
+    void handleEndBurst();
+
   protected:
     virtual void initialize() override;
     virtual void handleMessage(cMessage *msg) override;
+    virtual void finish() override;
 };
 
 } //namespace

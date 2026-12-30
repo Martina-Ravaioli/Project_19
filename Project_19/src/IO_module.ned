@@ -18,7 +18,7 @@ package project_19;
 simple IO_module
 {
     parameters:
-      //TODO
+      // attualmente nessuno
     gates:
       input in;
       output out;

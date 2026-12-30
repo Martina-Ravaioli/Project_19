@@ -19,14 +19,57 @@ namespace project_19 {
 
 Define_Module(IO_module);
 
+IO_module::IO_module(){
+    service_timer = nullptr;
+}
+
 void IO_module::initialize()
 {
-    // TODO - Generated method body
+    queue.setName("Coda_I/O_Device");
 }
 
 void IO_module::handleMessage(cMessage *msg)
 {
-    // TODO - Generated method body
+    if(IO_process* proc = dynamic_cast<IO_process*>(msg))
+        handleNewProcess(proc);
+    else if(msg->isSelfMessage())
+        handleEndBurst();
+    else
+        throw cRuntimeError("I/O Device - Unrecognized message type: %s", msg->getName());
+}
+
+// Questa funzione inserisce il nuovo processo in coda
+void IO_module::handleNewProcess(IO_process *proc){
+    queue.insert(proc);
+
+    // Se è l'unico processo in coda va in esecuzione
+    if(queue.getLength()==1){
+        service_timer = new cMessage("IO_Service_Time");
+        scheduleAt(simtime()+proc->IO_Service_Time, service_timer);
+    }
+}
+
+// Questa funzione estrae i processi completati e li inoltra al gate in uscita
+void IO_module::handleEndBurst(){
+    IO_process* proc = queue.pop();
+    send(proc, "out");
+    // elimino il vecchio messaggio
+    delete service_timer;
+    service_timer = nullptr;
+
+    // Se ci sono altri processi in coda mando il prossimo in esecuzione
+    if(queue.getLength()!=0){
+        service_timer = new cMessage("IO_Service_Time");
+        scheduleAt(simtime()+proc->IO_Service_Time, service_timer);
+    }
+}
+
+void IO_module::finish(){
+    cancelAndDelete(service_timer);
+    while(!queue.isEmpty()){
+        cMessage *msg=queue.pop();
+        delete msg;
+    }
 }
 
 } //namespace
