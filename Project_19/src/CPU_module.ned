@@ -29,7 +29,7 @@ module CPU_module
       output out;
 
     submodules:
-        scheduler: CPU_scheduler;
+        scheduler: CPU_scheduler{ N = parent.N; };
         processors[N]: Processor;
 
     connections:
@@ -37,8 +37,8 @@ module CPU_module
         scheduler.to_CPU --> out;
         for i=0..N-1
         {
-            scheduler.to_processors --> processors[i].in;
-			processors[i].out --> scheduler.from_processors;
+            scheduler.to_processors++ --> processors[i].in;
+			processors[i].out --> scheduler.from_processors++;
 
         }
 

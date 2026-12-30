@@ -24,8 +24,8 @@ simple CPU_scheduler
         @statistic[mean_waiting_time](source=waiting_time; record=mean);
 
     gates:
-        input from_processors;
-        output to_processors;
+        input from_processors[];
+        output to_processors[];
         input from_CPU;
         output to_CPU;
 }

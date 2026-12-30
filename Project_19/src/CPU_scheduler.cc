@@ -22,35 +22,37 @@ Define_Module(CPU_scheduler);
 
 void CPU_scheduler::initialize()
 {
-    // TODO - Generated method body
+        N = par("N");
+        processor_business.assign(N, false);
 }
 
 void CPU_scheduler::handleMessage(cMessage *msg)
 {
     if(auto *processo = dynamic_cast<Process*>(msg)){
-        if(processo->getArrivalGate()->getBaseName()== "from_CPU"){ //se viene dalla CPU
-            int business = std::accumulate(processor_business.begin(),processor_business.end(), true); //numero di processori occupati
+        if(strcmp(processo->getArrivalGate()->getBaseName(), "from_CPU") == 0){ //se viene dalla CPU
+            int business = std::accumulate(processor_business.begin(),processor_business.end(), 0); //numero di processori occupati (il terzo parametro è il valore iniziale della somma)
             if(business==N){ //tutti i processori occupati
                 //metti il messaggi in coda
             } else {
                 int free_processor = free_processor_index();
+                //mandi il processo al processore libero
             }
         } else { //se viene dai processori (ha due gate)
-            //mandi il messaggio alla CPU e prendi un evento dalla queue
+            //elimini il messaggio e prendi un evento dalla queue
         }
     }else {
-        throw cRuntimeError("Gate di arrivo non riconosciuto: %s", processo->getArrivalGate()->getBaseName());
+        throw cRuntimeError("Messaggio non riconosciuto: %s", msg->getName());
     }
 }
 
-int free_processor_index()
+int CPU_scheduler::free_processor_index()
 {
-    for (int i = 0; i < (int)processor_buisiness.size(); i++) {
+    for (int i = 0; i < (int)processor_business.size(); i++) {
         if (!processor_buisiness[i]) {
             return i;
         }
     }
-    throw cRuntimeError("coda piena, non ha funzionato il check nello scheduler della CPU");
+    throw cRuntimeError("nessun processore libero, non ha funzionato il check nello scheduler della CPU");
 }
 
 } //namespace

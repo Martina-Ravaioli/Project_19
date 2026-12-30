@@ -30,6 +30,7 @@ class CPU_scheduler : public cSimpleModule
 
     std::vector<bool> processor_business; //true se occupato, false se libero
     cQueue process_queue;
+    int N;
 
     int free_processor_index();
 
