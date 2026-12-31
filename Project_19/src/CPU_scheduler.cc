@@ -37,25 +37,35 @@ void CPU_scheduler::handleMessage(cMessage *msg)
 {
     if(auto *processo = dynamic_cast<Process*>(msg)){
         if(strcmp(processo->getArrivalGate()->getBaseName(), "from_CPU") == 0){ //se viene dal gate della CPU
-            int business = std::accumulate(processor_business.begin(),processor_business.end(), 0); //numero di processori occupati
+            int business = std::accumulate(processor_business.begin(),processor_business.end(), 0); //numero di processori occupati (true)
             if(business==N){ //tutti i processori occupati
+                processo->setQueue_entering_time(simTime().dbl()); //salva il momento in cui entra in coda per computare le statistiche
                 process_queue.insert(processo); //mette il messaggio in coda
-            } else {
+            } else { //se un processore è libero
                 int free_processor = free_processor_index();
-                send(processo, "to_processors", free_processor);
-                //mandi il processo al processore libero
+                send(processo, "to_processors", free_processor); //mandi il processo al processore libero
+                processor_business[free_processor] = true; //il processore diventa occupato
             }
 
         } else { //se viene da uno dei gate dei processori
-            if(processo->getBurst_executed()==processo->getProcess_class())
-            {
-                //il processo può uscire (delete) e si salva il turn around time (sim time - creation time)
-                //si libera il processore idx = msg->getArrivalGate()->getIndex() mettendo false nel vettore
-                //poi prendi un evento dalla queue salvando il waiting time
-                //(sim time - last entered queue/creation time dipende da se IO o CPU bound)
+            int idx = msg->getArrivalGate()->getIndex();
+            processor_business[idx] = false; //si libera il processore
+            // TODO salva statistiche
 
-            }else{
-                //da mandare attraverso to_CPU che va a IO
+            if(processo->getBurst_executed()==processo->getProcess_class()) //se ha completato l'ultimo burst dato dalla classe
+            {
+                //TODO salva turn around time (sim time - creation time)
+                delete processo; //il processo può uscire (delete)
+            }else{ //se deve ancora fare il secondo burst (caso IO)
+                send(processo, "to_CPU");//da mandare attraverso to_CPU che va a IO
+            }
+
+            if(! process_queue.isEmpty()){ // se ci sono processi in coda
+                processo = nullptr; //annullo il puntatore per evitare problemi di sovrascrittura
+                processo = check_and_cast<Process*>(process_queue.pop()); //prendi un evento dalla queue
+                // TODO salva il waiting time (sim time - last entered queue)
+                send(processo, "to_processors", idx); //mandi il processo al processore che si è appena liberato
+                processor_business[idx] = true; //il processore diventa occupato
             }
         }
 

@@ -14,6 +14,7 @@
 // 
 
 #include "Processor.h"
+#include "Process_m.h"
 
 namespace project_19 {
 
@@ -26,7 +27,19 @@ void Processor::initialize()
 
 void Processor::handleMessage(cMessage *msg)
 {
-
+    if(auto *processo = dynamic_cast<Process*>(msg)){
+        in_execution_process = processo; //salva il processo in esecuzione
+        burst_timer = new cMessage("end_of_burst");
+        scheduleAt(simTime()+processo->getBurst_duration(), burst_timer); // TODO generazione del burst tramite funzione non più nel messaggio
+    }else if(msg->isSelfMessage()){
+        in_execution_process->setBurst_executed(in_execution_process->getBurst_executed()+1);
+        send(in_execution_process, "out");
+        delete burst_timer;
+        burst_timer=nullptr;
+        in_execution_process=nullptr;
+    }else {
+        throw cRuntimeError("Messaggio non riconosciuto: %s", msg->getName());
+    }
 }
 
 } //namespace

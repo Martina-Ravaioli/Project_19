@@ -17,14 +17,18 @@
 #define __PROJECT_19_PROCESSOR_H_
 
 #include <omnetpp.h>
+#include "Process_m.h"
 
 using namespace omnetpp;
 
 namespace project_19 {
 
 
+
 class Processor : public cSimpleModule
 {
+    Process* in_execution_process=nullptr;
+    cMessage *burst_timer=nullptr;
   protected:
     virtual void initialize() override;
     virtual void handleMessage(cMessage *msg) override;
