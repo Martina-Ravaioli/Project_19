@@ -31,22 +31,24 @@ namespace project_19 {
  * <pre>
  * packet Process
  * {
- *     string source;
  *     double burst_duration;
+ *     double IO_service_time;
  *     int burst_executed;
- *     int tot_burst;
- *     double creation_time;
+ *     int process_class; //tot_burst: 1->CPU_bound, 2->IO_bound;
+ *     double arrival_time; //creation_time;
+ *     double queue_entering_time;
  * }
  * </pre>
  */
 class Process : public ::omnetpp::cPacket
 {
   protected:
-    ::omnetpp::opp_string source;
     double burst_duration = 0;
+    double IO_service_time = 0;
     int burst_executed = 0;
-    int tot_burst = 0;
-    double creation_time = 0;
+    int process_class = 0;
+    double arrival_time = 0;
+    double queue_entering_time = 0;
 
   private:
     void copy(const Process& other);
@@ -63,20 +65,23 @@ class Process : public ::omnetpp::cPacket
     virtual void parsimPack(omnetpp::cCommBuffer *b) const override;
     virtual void parsimUnpack(omnetpp::cCommBuffer *b) override;
 
-    virtual const char * getSource() const;
-    virtual void setSource(const char * source);
-
     virtual double getBurst_duration() const;
     virtual void setBurst_duration(double burst_duration);
+
+    virtual double getIO_service_time() const;
+    virtual void setIO_service_time(double IO_service_time);
 
     virtual int getBurst_executed() const;
     virtual void setBurst_executed(int burst_executed);
 
-    virtual int getTot_burst() const;
-    virtual void setTot_burst(int tot_burst);
+    virtual int getProcess_class() const;
+    virtual void setProcess_class(int process_class);
 
-    virtual double getCreation_time() const;
-    virtual void setCreation_time(double creation_time);
+    virtual double getArrival_time() const;
+    virtual void setArrival_time(double arrival_time);
+
+    virtual double getQueue_entering_time() const;
+    virtual void setQueue_entering_time(double queue_entering_time);
 };
 
 inline void doParsimPacking(omnetpp::cCommBuffer *b, const Process& obj) {obj.parsimPack(b);}

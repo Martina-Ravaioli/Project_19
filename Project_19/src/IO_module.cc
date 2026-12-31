@@ -30,7 +30,7 @@ void IO_module::initialize()
 
 void IO_module::handleMessage(cMessage *msg)
 {
-    if(IO_process* proc = dynamic_cast<IO_process*>(msg))
+    if(Process* proc = dynamic_cast<Process*>(msg))
         handleNewProcess(proc);
     else if(msg->isSelfMessage())
         handleEndBurst();
@@ -39,7 +39,7 @@ void IO_module::handleMessage(cMessage *msg)
 }
 
 // Questa funzione inserisce il nuovo processo in coda
-void IO_module::handleNewProcess(IO_process *proc){
+void IO_module::handleNewProcess(Process *proc){
     queue.insert(proc);
 
     // Se è l'unico processo in coda va in esecuzione
@@ -51,7 +51,7 @@ void IO_module::handleNewProcess(IO_process *proc){
 
 // Questa funzione estrae i processi completati e li inoltra al gate in uscita
 void IO_module::handleEndBurst(){
-    IO_process* proc = check_and_cast<IO_process*>(queue.pop());
+    Process* proc = check_and_cast<Process*>(queue.pop());
     send(proc, "out");
     // elimino il vecchio messaggio
     delete service_timer;

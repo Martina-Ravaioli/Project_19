@@ -18,8 +18,6 @@ package project_19;
 simple Processor
 {
     parameters:
-        double processing_delay @unit(ns)=default(1000 ns);
-        bool enable_delay=default(false);
 
 	gates:
 	    input in;

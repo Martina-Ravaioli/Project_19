@@ -16,7 +16,7 @@
 #define __PROJECT_19_IO_MODULE_H_
 
 #include <omnetpp.h>
-#include "IO_process_m.h"
+#include "Process_m.h"
 
 using namespace omnetpp;
 
@@ -28,7 +28,7 @@ class IO_module : public cSimpleModule
     cQueue queue;
     cMessage *service_timer;
 
-    void handleNewProcess(IO_process *proc);
+    void handleNewProcess(Process *proc);
     void handleEndBurst();
 
   protected:

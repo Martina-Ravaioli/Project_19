@@ -39,16 +39,15 @@ void CPU_scheduler::handleMessage(cMessage *msg)
         if(strcmp(processo->getArrivalGate()->getBaseName(), "from_CPU") == 0){ //se viene dal gate della CPU
             int business = std::accumulate(processor_business.begin(),processor_business.end(), 0); //numero di processori occupati
             if(business==N){ //tutti i processori occupati
-                process_queue.insert(obj); //mette il messaggio in coda
+                process_queue.insert(processo); //mette il messaggio in coda
             } else {
                 int free_processor = free_processor_index();
-                send(processo, "to_processors", i);
+                send(processo, "to_processors", free_processor);
                 //mandi il processo al processore libero
             }
 
         } else { //se viene da uno dei gate dei processori
-
-            if(processo->getBurst_executed()==processo->getTot_burst())
+            if(processo->getBurst_executed()==processo->getProcess_class())
             {
                 //il processo può uscire (delete) e si salva il turn around time (sim time - creation time)
                 //si libera il processore idx = msg->getArrivalGate()->getIndex() mettendo false nel vettore
@@ -75,7 +74,7 @@ int CPU_scheduler::free_processor_index() //ritorna l'indice del primo processor
     throw cRuntimeError("nessun processore libero, non ha funzionato il check nello scheduler della CPU");
 }
 
-static int CPU_scheduler::comparator_SCBF(cObject *a, cObject *b){
+int CPU_scheduler::comparator_SCBF(cObject *a, cObject *b){
     Process *pA = check_and_cast<Process*>(a);
     Process *pB = check_and_cast<Process*>(b);
 

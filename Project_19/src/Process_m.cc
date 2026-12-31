@@ -225,41 +225,34 @@ Process& Process::operator=(const Process& other)
 
 void Process::copy(const Process& other)
 {
-    this->source = other.source;
     this->burst_duration = other.burst_duration;
+    this->IO_service_time = other.IO_service_time;
     this->burst_executed = other.burst_executed;
-    this->tot_burst = other.tot_burst;
-    this->creation_time = other.creation_time;
+    this->process_class = other.process_class;
+    this->arrival_time = other.arrival_time;
+    this->queue_entering_time = other.queue_entering_time;
 }
 
 void Process::parsimPack(omnetpp::cCommBuffer *b) const
 {
     ::omnetpp::cPacket::parsimPack(b);
-    doParsimPacking(b,this->source);
     doParsimPacking(b,this->burst_duration);
+    doParsimPacking(b,this->IO_service_time);
     doParsimPacking(b,this->burst_executed);
-    doParsimPacking(b,this->tot_burst);
-    doParsimPacking(b,this->creation_time);
+    doParsimPacking(b,this->process_class);
+    doParsimPacking(b,this->arrival_time);
+    doParsimPacking(b,this->queue_entering_time);
 }
 
 void Process::parsimUnpack(omnetpp::cCommBuffer *b)
 {
     ::omnetpp::cPacket::parsimUnpack(b);
-    doParsimUnpacking(b,this->source);
     doParsimUnpacking(b,this->burst_duration);
+    doParsimUnpacking(b,this->IO_service_time);
     doParsimUnpacking(b,this->burst_executed);
-    doParsimUnpacking(b,this->tot_burst);
-    doParsimUnpacking(b,this->creation_time);
-}
-
-const char * Process::getSource() const
-{
-    return this->source.c_str();
-}
-
-void Process::setSource(const char * source)
-{
-    this->source = source;
+    doParsimUnpacking(b,this->process_class);
+    doParsimUnpacking(b,this->arrival_time);
+    doParsimUnpacking(b,this->queue_entering_time);
 }
 
 double Process::getBurst_duration() const
@@ -272,6 +265,16 @@ void Process::setBurst_duration(double burst_duration)
     this->burst_duration = burst_duration;
 }
 
+double Process::getIO_service_time() const
+{
+    return this->IO_service_time;
+}
+
+void Process::setIO_service_time(double IO_service_time)
+{
+    this->IO_service_time = IO_service_time;
+}
+
 int Process::getBurst_executed() const
 {
     return this->burst_executed;
@@ -282,24 +285,34 @@ void Process::setBurst_executed(int burst_executed)
     this->burst_executed = burst_executed;
 }
 
-int Process::getTot_burst() const
+int Process::getProcess_class() const
 {
-    return this->tot_burst;
+    return this->process_class;
 }
 
-void Process::setTot_burst(int tot_burst)
+void Process::setProcess_class(int process_class)
 {
-    this->tot_burst = tot_burst;
+    this->process_class = process_class;
 }
 
-double Process::getCreation_time() const
+double Process::getArrival_time() const
 {
-    return this->creation_time;
+    return this->arrival_time;
 }
 
-void Process::setCreation_time(double creation_time)
+void Process::setArrival_time(double arrival_time)
 {
-    this->creation_time = creation_time;
+    this->arrival_time = arrival_time;
+}
+
+double Process::getQueue_entering_time() const
+{
+    return this->queue_entering_time;
+}
+
+void Process::setQueue_entering_time(double queue_entering_time)
+{
+    this->queue_entering_time = queue_entering_time;
 }
 
 class ProcessDescriptor : public omnetpp::cClassDescriptor
@@ -307,11 +320,12 @@ class ProcessDescriptor : public omnetpp::cClassDescriptor
   private:
     mutable const char **propertyNames;
     enum FieldConstants {
-        FIELD_source,
         FIELD_burst_duration,
+        FIELD_IO_service_time,
         FIELD_burst_executed,
-        FIELD_tot_burst,
-        FIELD_creation_time,
+        FIELD_process_class,
+        FIELD_arrival_time,
+        FIELD_queue_entering_time,
     };
   public:
     ProcessDescriptor();
@@ -393,7 +407,7 @@ void ProcessDescriptor::setValueAsString(omnetpp::any_ptr object, const char *va
 int ProcessDescriptor::getFieldCount() const
 {
     omnetpp::cClassDescriptor *base = getBaseClassDescriptor();
-    return base ? 5+base->getFieldCount() : 5;
+    return base ? 6+base->getFieldCount() : 6;
 }
 
 unsigned int ProcessDescriptor::getFieldTypeFlags(int field) const
@@ -405,13 +419,14 @@ unsigned int ProcessDescriptor::getFieldTypeFlags(int field) const
         field -= base->getFieldCount();
     }
     static unsigned int fieldTypeFlags[] = {
-        FD_ISEDITABLE,    // FIELD_source
         FD_ISEDITABLE,    // FIELD_burst_duration
+        FD_ISEDITABLE,    // FIELD_IO_service_time
         FD_ISEDITABLE,    // FIELD_burst_executed
-        FD_ISEDITABLE,    // FIELD_tot_burst
-        FD_ISEDITABLE,    // FIELD_creation_time
+        FD_ISEDITABLE,    // FIELD_process_class
+        FD_ISEDITABLE,    // FIELD_arrival_time
+        FD_ISEDITABLE,    // FIELD_queue_entering_time
     };
-    return (field >= 0 && field < 5) ? fieldTypeFlags[field] : 0;
+    return (field >= 0 && field < 6) ? fieldTypeFlags[field] : 0;
 }
 
 const char *ProcessDescriptor::getFieldName(int field) const
@@ -423,24 +438,26 @@ const char *ProcessDescriptor::getFieldName(int field) const
         field -= base->getFieldCount();
     }
     static const char *fieldNames[] = {
-        "source",
         "burst_duration",
+        "IO_service_time",
         "burst_executed",
-        "tot_burst",
-        "creation_time",
+        "process_class",
+        "arrival_time",
+        "queue_entering_time",
     };
-    return (field >= 0 && field < 5) ? fieldNames[field] : nullptr;
+    return (field >= 0 && field < 6) ? fieldNames[field] : nullptr;
 }
 
 int ProcessDescriptor::findField(const char *fieldName) const
 {
     omnetpp::cClassDescriptor *base = getBaseClassDescriptor();
     int baseIndex = base ? base->getFieldCount() : 0;
-    if (strcmp(fieldName, "source") == 0) return baseIndex + 0;
-    if (strcmp(fieldName, "burst_duration") == 0) return baseIndex + 1;
+    if (strcmp(fieldName, "burst_duration") == 0) return baseIndex + 0;
+    if (strcmp(fieldName, "IO_service_time") == 0) return baseIndex + 1;
     if (strcmp(fieldName, "burst_executed") == 0) return baseIndex + 2;
-    if (strcmp(fieldName, "tot_burst") == 0) return baseIndex + 3;
-    if (strcmp(fieldName, "creation_time") == 0) return baseIndex + 4;
+    if (strcmp(fieldName, "process_class") == 0) return baseIndex + 3;
+    if (strcmp(fieldName, "arrival_time") == 0) return baseIndex + 4;
+    if (strcmp(fieldName, "queue_entering_time") == 0) return baseIndex + 5;
     return base ? base->findField(fieldName) : -1;
 }
 
@@ -453,13 +470,14 @@ const char *ProcessDescriptor::getFieldTypeString(int field) const
         field -= base->getFieldCount();
     }
     static const char *fieldTypeStrings[] = {
-        "string",    // FIELD_source
         "double",    // FIELD_burst_duration
+        "double",    // FIELD_IO_service_time
         "int",    // FIELD_burst_executed
-        "int",    // FIELD_tot_burst
-        "double",    // FIELD_creation_time
+        "int",    // FIELD_process_class
+        "double",    // FIELD_arrival_time
+        "double",    // FIELD_queue_entering_time
     };
-    return (field >= 0 && field < 5) ? fieldTypeStrings[field] : nullptr;
+    return (field >= 0 && field < 6) ? fieldTypeStrings[field] : nullptr;
 }
 
 const char **ProcessDescriptor::getFieldPropertyNames(int field) const
@@ -542,11 +560,12 @@ std::string ProcessDescriptor::getFieldValueAsString(omnetpp::any_ptr object, in
     }
     Process *pp = omnetpp::fromAnyPtr<Process>(object); (void)pp;
     switch (field) {
-        case FIELD_source: return oppstring2string(pp->getSource());
         case FIELD_burst_duration: return double2string(pp->getBurst_duration());
+        case FIELD_IO_service_time: return double2string(pp->getIO_service_time());
         case FIELD_burst_executed: return long2string(pp->getBurst_executed());
-        case FIELD_tot_burst: return long2string(pp->getTot_burst());
-        case FIELD_creation_time: return double2string(pp->getCreation_time());
+        case FIELD_process_class: return long2string(pp->getProcess_class());
+        case FIELD_arrival_time: return double2string(pp->getArrival_time());
+        case FIELD_queue_entering_time: return double2string(pp->getQueue_entering_time());
         default: return "";
     }
 }
@@ -563,11 +582,12 @@ void ProcessDescriptor::setFieldValueAsString(omnetpp::any_ptr object, int field
     }
     Process *pp = omnetpp::fromAnyPtr<Process>(object); (void)pp;
     switch (field) {
-        case FIELD_source: pp->setSource((value)); break;
         case FIELD_burst_duration: pp->setBurst_duration(string2double(value)); break;
+        case FIELD_IO_service_time: pp->setIO_service_time(string2double(value)); break;
         case FIELD_burst_executed: pp->setBurst_executed(string2long(value)); break;
-        case FIELD_tot_burst: pp->setTot_burst(string2long(value)); break;
-        case FIELD_creation_time: pp->setCreation_time(string2double(value)); break;
+        case FIELD_process_class: pp->setProcess_class(string2long(value)); break;
+        case FIELD_arrival_time: pp->setArrival_time(string2double(value)); break;
+        case FIELD_queue_entering_time: pp->setQueue_entering_time(string2double(value)); break;
         default: throw omnetpp::cRuntimeError("Cannot set field %d of class 'Process'", field);
     }
 }
@@ -582,11 +602,12 @@ omnetpp::cValue ProcessDescriptor::getFieldValue(omnetpp::any_ptr object, int fi
     }
     Process *pp = omnetpp::fromAnyPtr<Process>(object); (void)pp;
     switch (field) {
-        case FIELD_source: return pp->getSource();
         case FIELD_burst_duration: return pp->getBurst_duration();
+        case FIELD_IO_service_time: return pp->getIO_service_time();
         case FIELD_burst_executed: return pp->getBurst_executed();
-        case FIELD_tot_burst: return pp->getTot_burst();
-        case FIELD_creation_time: return pp->getCreation_time();
+        case FIELD_process_class: return pp->getProcess_class();
+        case FIELD_arrival_time: return pp->getArrival_time();
+        case FIELD_queue_entering_time: return pp->getQueue_entering_time();
         default: throw omnetpp::cRuntimeError("Cannot return field %d of class 'Process' as cValue -- field index out of range?", field);
     }
 }
@@ -603,11 +624,12 @@ void ProcessDescriptor::setFieldValue(omnetpp::any_ptr object, int field, int i,
     }
     Process *pp = omnetpp::fromAnyPtr<Process>(object); (void)pp;
     switch (field) {
-        case FIELD_source: pp->setSource(value.stringValue()); break;
         case FIELD_burst_duration: pp->setBurst_duration(value.doubleValue()); break;
+        case FIELD_IO_service_time: pp->setIO_service_time(value.doubleValue()); break;
         case FIELD_burst_executed: pp->setBurst_executed(omnetpp::checked_int_cast<int>(value.intValue())); break;
-        case FIELD_tot_burst: pp->setTot_burst(omnetpp::checked_int_cast<int>(value.intValue())); break;
-        case FIELD_creation_time: pp->setCreation_time(value.doubleValue()); break;
+        case FIELD_process_class: pp->setProcess_class(omnetpp::checked_int_cast<int>(value.intValue())); break;
+        case FIELD_arrival_time: pp->setArrival_time(value.doubleValue()); break;
+        case FIELD_queue_entering_time: pp->setQueue_entering_time(value.doubleValue()); break;
         default: throw omnetpp::cRuntimeError("Cannot set field %d of class 'Process'", field);
     }
 }

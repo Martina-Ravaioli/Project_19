@@ -16,10 +16,11 @@
 namespace project_19;
 
 packet Process {
-    string source;
     double burst_duration;
+    double IO_service_time;
  	int burst_executed;
- 	int tot_burst;
-    double creation_time;
+ 	int process_class; //tot_burst: 1->CPU_bound, 2->IO_bound;
+    double arrival_time; //creation_time;
+    double queue_entering_time;
 }
 

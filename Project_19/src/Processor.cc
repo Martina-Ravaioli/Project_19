@@ -26,11 +26,7 @@ void Processor::initialize()
 
 void Processor::handleMessage(cMessage *msg)
 {
-    if(enable_delay){
-        //precessa con delay
-    } else {
 
-    }
 }
 
 } //namespace
