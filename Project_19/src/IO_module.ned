@@ -18,7 +18,8 @@ package project_19;
 simple IO_module
 {
     parameters:
-      // attualmente nessuno
+      double average_service_time @unit(ns)=default(1000 ns);	//E[S]
+
     gates:
       input in;
       output out;

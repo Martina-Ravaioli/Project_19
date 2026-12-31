@@ -26,7 +26,7 @@ class IO_module : public cSimpleModule
 {
   private:
     cQueue queue;
-    cMessage *service_timer;
+    cMessage *service_timer = nullptr;
 
     void handleNewProcess(Process *proc);
     void handleEndBurst();
@@ -35,9 +35,6 @@ class IO_module : public cSimpleModule
     virtual void initialize() override;
     virtual void handleMessage(cMessage *msg) override;
     virtual void finish() override;
-
-  public:
-    IO_module();
 };
 
 } //namespace

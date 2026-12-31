@@ -14,15 +14,10 @@
 // 
 
 #include "IO_module.h"
-#include "Process_m.h"
 
 namespace project_19 {
 
 Define_Module(IO_module);
-
-IO_module::IO_module(){
-    service_timer = nullptr;
-}
 
 void IO_module::initialize()
 {
@@ -45,8 +40,12 @@ void IO_module::handleNewProcess(Process *proc){
 
     // Se è l'unico processo in coda va in esecuzione
     if(queue.getLength()==1){
-        service_timer = new cMessage("IO_Service_Time");
-        scheduleAt(simTime()+proc->getIO_service_time(), service_timer);
+        // Se è il primo processo della simulazione creo l'evento timer
+        if(service_timer == nullptr)
+            service_timer = new cMessage("IO_Service_Time");
+
+        double service_time = exponential(par("average_service_time").doubleValue());
+        scheduleAt(simTime()+service_time, service_timer);
     }
 }
 
@@ -54,14 +53,11 @@ void IO_module::handleNewProcess(Process *proc){
 void IO_module::handleEndBurst(){
     Process* proc = check_and_cast<Process*>(queue.pop());
     send(proc, "out");
-    // elimino il vecchio messaggio
-    delete service_timer;
-    service_timer = nullptr;
 
     // Se ci sono altri processi in coda mando il prossimo in esecuzione
     if(queue.getLength()!=0){
-        service_timer = new cMessage("IO_Service_Time");
-        scheduleAt(simTime()+proc->getIO_service_time(), service_timer);
+        double service_time = exponential(par("average_service_time").doubleValue());
+        scheduleAt(simTime()+service_time, service_timer);
     }
 }
 
