@@ -26,37 +26,46 @@ void CPU_scheduler::initialize()
 {
         N = getParentModule()->par("N");
         processor_business.assign(N, false);
+        process_queue.setName("CPU_scheduler_queue");
+        if(par("policy").stdstringValue() == "scbf"){
+            process_queue.setup(comparator_SCBF);
+        }
+
 }
 
 void CPU_scheduler::handleMessage(cMessage *msg)
 {
     if(auto *processo = dynamic_cast<Process*>(msg)){
-        if(strcmp(processo->getArrivalGate()->getBaseName(), "from_CPU") == 0){ //se viene dalla CPU
-            int business = std::accumulate(processor_business.begin(),processor_business.end(), 0); //numero di processori occupati (il terzo parametro è il valore iniziale della somma)
+        if(strcmp(processo->getArrivalGate()->getBaseName(), "from_CPU") == 0){ //se viene dal gate della CPU
+            int business = std::accumulate(processor_business.begin(),processor_business.end(), 0); //numero di processori occupati
             if(business==N){ //tutti i processori occupati
-                //metti il messaggi in coda
+                process_queue.insert(obj); //mette il messaggio in coda
             } else {
                 int free_processor = free_processor_index();
+                send(processo, "to_processors", i);
                 //mandi il processo al processore libero
             }
-        } else { //se viene dai processori (ha due gate)
-            if(processo->getBurst_executed()==processo->getTot_burst())
-                {
-                    //il processo può uscire (delete) e si salva il turn around time (sim time - creation time)
-                    //si libera il processore idx = msg->getArrivalGate()->getIndex() mettendo false nel vettore
-                    //poi prendi un evento dalla queue salvando il waiting time
-                    //(sim time - last entered queue/creation time dipende da se IO o CPU bound)
 
-                }else{
-                    //da mandare attraverso to_CPU che va a IO
-                }
+        } else { //se viene da uno dei gate dei processori
+
+            if(processo->getBurst_executed()==processo->getTot_burst())
+            {
+                //il processo può uscire (delete) e si salva il turn around time (sim time - creation time)
+                //si libera il processore idx = msg->getArrivalGate()->getIndex() mettendo false nel vettore
+                //poi prendi un evento dalla queue salvando il waiting time
+                //(sim time - last entered queue/creation time dipende da se IO o CPU bound)
+
+            }else{
+                //da mandare attraverso to_CPU che va a IO
+            }
         }
+
     }else {
         throw cRuntimeError("Messaggio non riconosciuto: %s", msg->getName());
     }
 }
 
-int CPU_scheduler::free_processor_index()
+int CPU_scheduler::free_processor_index() //ritorna l'indice del primo processore libero
 {
     for (int i = 0; i < (int)processor_business.size(); i++) {
         if (!processor_business[i]) {
@@ -64,6 +73,18 @@ int CPU_scheduler::free_processor_index()
         }
     }
     throw cRuntimeError("nessun processore libero, non ha funzionato il check nello scheduler della CPU");
+}
+
+static int CPU_scheduler::comparator_SCBF(cObject *a, cObject *b){
+    Process *pA = check_and_cast<Process*>(a);
+    Process *pB = check_and_cast<Process*>(b);
+
+    if (pA->getBurst_duration() < pB->getBurst_duration())
+        return -1;
+    else if (pA->getBurst_duration() > pB->getBurst_duration())
+        return 1;
+    else
+        return 0;
 }
 
 } //namespace

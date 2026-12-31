@@ -20,6 +20,7 @@ simple CPU_scheduler
 {
     parameters:
         int N = default(1);
+        string policy @enum("fifo","scbf") = default("fifo");
         @signal[service_time](type=long);
         @statistic[mean_service_time](source=service_time; record=mean);
         @signal[waiting_time](type=long);

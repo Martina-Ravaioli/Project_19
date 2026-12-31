@@ -33,6 +33,7 @@ class CPU_scheduler : public cSimpleModule
     int N;
 
     int free_processor_index();
+    static int comparator_SCBF(cObject *a, cObject *b);
 
   protected:
     virtual void initialize() override;
