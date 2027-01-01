@@ -1,0 +1,148 @@
+\documentclass[12pt, a4paper]{article}
+
+
+% 1. PACCHETTI FONDAMENTALI PER LINGUA, FONT E IMPAGINAZIONE
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{newtxtext} 
+
+% Margini
+\usepackage[a4paper, top=3cm, bottom=3cm, left=3cm, right=3cm]{geometry}
+
+% Interlinea
+\usepackage{setspace}
+\onehalfspacing
+
+
+% 2. PACCHETTI MATEMATICI (essenziali per Queueing Theory)
+\usepackage{amsmath}    % Equazioni avanzate
+\usepackage{amssymb}    % Simboli matematici (es. \mathbb{E}, \mathbb{P})
+\usepackage{bm}         % Grassetto in formule matematiche
+
+% 3. GRAFICA E FIGURE
+\usepackage{graphicx}   % Per \includegraphics (PDF, PNG, JPG)
+\usepackage{caption}    % Didascalie più curate
+\usepackage{subcaption} % Didascalie per subfigure (se ti servono)
+\usepackage{float}
+
+% 4. TABELLE PROFESSIONALI
+\usepackage{booktabs}   % Tabelle eleganti (toprule, midrule, bottomrule)
+\usepackage{array}      % Colonne personalizzate
+
+% 5. LINK E RIFERIMENTI INTERNI
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+\usepackage{cleveref}   % Riferimenti intelligenti (\cref)
+
+
+\usepackage{fancyhdr}   % Header/footer personalizzati (opzionale)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\usepackage{placeins}
+
+\begin{document}
+	
+	\begin{titlepage}
+		\centering
+		\vspace*{2cm}
+		
+		 % --- LOGO IN CIMA, CENTRATO ---
+		\includegraphics[width=0.3\textwidth]{cherubino_pant541.png}\\[0.5cm]
+		% (regola width a piacere: 0.2\textwidth, 3cm, ecc.)
+		
+		% --- RESTO DEL FRONTESPIZIO ---
+		{\Large Università degli Studi di Pisa}\\[1cm]
+		
+		% --- INSEGNAMENTO ---
+		{\Large \textbf{Performance Evaluation of Computer System and Network}}\\[1cm]
+		
+		% --- TITOLO PROGETTO ---
+		\rule{\linewidth}{0.5pt}\\[1cm]
+		{\huge \bfseries Group 19: Multi-core process scheduling}\\[0.4cm]
+		\rule{\linewidth}{0.5pt}\\[1cm]
+		
+		% --- STUDENTI ---
+		\begin{minipage}{0.6\textwidth}
+			\begin{flushleft}
+				\large \textbf{Students:}\\
+				Bertoni Tommaso (603433)\\
+				Medici Bianca (656488)\\
+				Ravaioli Martina ()
+			\end{flushleft}
+		\end{minipage}
+		
+		\vfill
+		
+		% --- ANNO ACCADEMICO ---
+		{\large Academic Year 2026/2027}
+		
+	\end{titlepage}
+	
+	% --- INDICE ---
+	\tableofcontents
+	\newpage
+	
+	\section{System description}
+	
+	The system under study is a computer equipped with \textit{N} CPUs executing two types of processes:
+	\begin{itemize}
+		\item \textbf{CPU-bound processes}, which consist of a single CPU burst duration $D_c$;
+		\item \textbf{I/O-bound processes}, which consist of two CPU bursts of durations $D_{i, 1}$ and $D_{i, 2}$ and, in between, there is one I/O bound operation.
+	\end{itemize}
+	
+	The cited durations are independent exponentially distributed random variables with $E[D_{i, 1}] = E[D_{i, 2}] < \frac{E[D_c]}{2}$.
+	New processes arrive every \textit{T} seconds and are classified as CPU-bound with probability \textit{p} or I/O bound with probability \textit{1 - p}.
+	After their arrival, all processes wait in a single ready queue: whenever a CPU becomes idle, it selects the next process according to a non-preempitive scheduling policy, either \textbf{FCFS} or \textbf{SCBF}.
+	\textbf{FCFS} stands for \textbf{\textit{First Come First Served}} and it selects the process that entered the queue first. \textbf{SCBF} stands for \textbf{\textit{Shortest CPU Burst First}} and it selects the process whose next CPU burst has the shortest duration.
+	CPU-bound processes leave the system after their single burst.
+	I/O bound processes, on the other hand, behave differently. When an I/O bound process completes its first CPU burst, it releases the CPU and joins the shared I/O device, which serve one process at a time in FCFS order with service time S. After the I/O operation is completed, the process re-enters the ready queue to execute its second CPU burst and it leaves the network.
+	
+	\section{Objective and performance indicators}
+	
+	The objective of this study is \textbf{to assess how the scheduling discipline applied by the CPU pool — FCFS or SCBF — affects the performance of the system as the number of CPUs \textit{N} and the fraction \textit{p} of CPU-bound processes vary, and to explain the observed differences in terms of the underlying queueing dynamics}. 
+	Because CPU-bound and I/O-bound processes have different CPU service requirements (the CPU-bound bursts are longer than the two I/O-bound bursts) while sharing the same ready queue, the choice of discipline is expected to produce a non-trivial trade-off between the two classes, which the performance indicators must be able to capture. 
+	
+	To this end, we measure the following indicators:
+	\begin{itemize}
+		\item \textbf{Mean turnaround time E[R] and mean waiting time E[W]}. These are the primary user-perceived performance metrics; the per-class decomposition is essential because SCBF is designed to favour short bursts, so we expect E[R] for I/O-bound processes to decrease and that for CPU-bound processes to increase. The aggregate average alone would hide this trade-off.
+		\item \textbf{Utilization of the CPU pool and of the I/O device}. These identify the bottleneck resource and show how it saturates as \textit{N} and \textit{p} vary, providing the physical interpretation of the performance trends.
+		\item \textbf{Throughput}. In steady state it must equal the offered arrival rate for all stable configurations; deviations indicate instability, and its comparison with the theoretical stability condition confirms that the experiments stay in the stable region.
+	\end{itemize}
+	
+	\section{System model}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{group19.drawio.pdf}
+		\label{fig:schema}
+	\end{figure}
+	
+	The system is modeled as an Open Jackson's Network with two service centers (SCs) and three classes of jobs.
+	
+	SC1 represents the pool of N identical CPUs and is modeled as an M/M/C service center with a singled shared ready queue.
+	SC2 represents the shared I/O bound device and is modeled as an M/M/1 service center with an FCFS queue.
+	
+	Three classes are defined, each with a deterministic per-class route:
+	\begin{itemize}
+		\item \textbf{Class $F_1$ (CPU-bound)}: the job executes a single CPU burst of duration $D_c$. The route will be $\text{SC1} \to \text{exit}$.
+		\item \textbf{Class $F_2$ (I/O-bound, before I/O)}: the job executes its first CPU burst of duration $D_{i,1}$ at SC1, then moves to SC2 for the I/O operation of duration \textit{S}. The route will be $\text{SC1} \to \text{SC2}$.
+		\item \textbf{Class $F_3$ (I/O-bound, after I/O)}: Upon of the I/O operation, the job switches from class $F_2$ to $F_3$ and re-enters SC1 to execute its second CPU burst of duration $D_{i, 2}$ after which it leaves the system. The route will be $\text{SC2} \to \text{SC1} \to \text{exit}$.
+	\end{itemize}
+	
+	\textbf{The class switch between $F_2$ and $F_3$ occurs at SC2 departure.}
+	This choice was made in order to keep the routing class-dependent and memoryless: the probability of moving from SC1 and SC2 or to exit must be a function of the class of the job, not of its past trajectory. The two CPU bursts of an I/O bound process are physically identical in distribution - both are exponential with the same mean - but they play different roles in the routing. If both bursts belonged to a single class, the routing decision at SC1 departure would have to depend on the history of the job (whether it has already visited SC2 or not), rather than on its class alone.
+	
+	\subsection{Assumptions}
+	
+	Two modeling assumptions are made:
+	\begin{enumerate}
+		\item \textbf{the ready queue and the I/O queue have infinite capacity}, so no job is lost due to buffer overflow. This choice is motivated by two reasons. First, if a finite capacity \textit{K} were introduced, the results would also depend on \textit{K} and on the blocking/loss policy, and the study would not focus solely on the scheduling policy, as the project requires. Second, in steady state the queue-length distribution has exponentially decaying tails, so for sufficiently large \textit{K} the probability of observing $n>K$ is negligible; assuming infinite capacity is therefore a good approximation of the steady-state behavior. This assumption is valid as long as the system operates in a stable regime; in the unstable regime, queue lengths grow without bound and the infinite-capacity assumption is what makes the divergence visible;
+		\item \textbf{the probability that two or more events (arrivals, completions) occur simultaneously is negligible}, so transitions involve a single event at a time. This assumption is exact for continuous distributions: \textit{T}, \textit{S}, $D_c$, $D_{i, 1}$ and $D_{i,2}$ are independent continuous random variables, so the probability that two events occur at exactly the same instant is zero. It is therefore not an approximation.
+	\end{enumerate}
+	
+	\subsection{Mathematical model}
+	
+\end{document}

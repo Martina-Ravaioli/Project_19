@@ -1,0 +1,6 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {1}System description}{2}{section.1}%
+\contentsline {section}{\numberline {2}Objective and performance indicators}{2}{section.2}%
+\contentsline {section}{\numberline {3}System model}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Assumptions}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Mathematical model}{4}{subsection.3.2}%
