@@ -17,7 +17,6 @@ namespace project_19;
 
 packet Process {
     double burst_duration;
-    double IO_service_time;
  	int burst_executed;
  	int process_class; //tot_burst: 1->CPU_bound, 2->IO_bound;
     double arrival_time; //creation_time;

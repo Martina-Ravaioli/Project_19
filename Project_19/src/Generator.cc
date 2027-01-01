@@ -39,7 +39,6 @@ void Generator::handleMessage(cMessage *msg)
 
     // Inizializziamo a 0 i campi che verranno valorizzati in seguito,
     p->setBurst_duration(0.0);
-    p->setIO_service_time(0.0);
     p->setQueue_entering_time(0.0);
 
     // Classichifiamo il job: CPU-bound (1) o I/O-bound (2)

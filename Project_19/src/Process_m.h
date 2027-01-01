@@ -32,7 +32,6 @@ namespace project_19 {
  * packet Process
  * {
  *     double burst_duration;
- *     double IO_service_time;
  *     int burst_executed;
  *     int process_class; //tot_burst: 1->CPU_bound, 2->IO_bound;
  *     double arrival_time; //creation_time;
@@ -44,7 +43,6 @@ class Process : public ::omnetpp::cPacket
 {
   protected:
     double burst_duration = 0;
-    double IO_service_time = 0;
     int burst_executed = 0;
     int process_class = 0;
     double arrival_time = 0;
@@ -67,9 +65,6 @@ class Process : public ::omnetpp::cPacket
 
     virtual double getBurst_duration() const;
     virtual void setBurst_duration(double burst_duration);
-
-    virtual double getIO_service_time() const;
-    virtual void setIO_service_time(double IO_service_time);
 
     virtual int getBurst_executed() const;
     virtual void setBurst_executed(int burst_executed);
