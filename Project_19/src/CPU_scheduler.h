@@ -31,7 +31,7 @@ class CPU_scheduler : public cSimpleModule
     std::vector<bool> processor_business; //true se occupato, false se libero
     cQueue process_queue;
     int N;
-    simsignal_t service_time;
+    simsignal_t turn_around_time;
     simsignal_t waiting_time;
 
     int free_processor_index();

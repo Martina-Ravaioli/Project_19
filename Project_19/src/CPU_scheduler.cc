@@ -56,7 +56,7 @@ void CPU_scheduler::handleMessage(cMessage *msg)
 
             if(processo->getBurst_executed()==processo->getProcess_class()) //se ha completato l'ultimo burst dato dalla classe
             {
-                emit(service_time,simTime().dbl() - processo->getCreationTime());// salva statistiche service time totale
+                emit(turn_around_time,simTime().dbl() - processo->getCreationTime());// salva statistiche service time totale
                 delete processo; //il processo può uscire (delete)
             }else{ //se deve ancora fare il secondo burst (caso IO)
                 send(processo, "to_CPU");//da mandare attraverso to_CPU che va a IO
