@@ -29,7 +29,7 @@ void Generator::handleMessage(cMessage *msg)
     }
 
     // Creiamo un nuovo Job
-    Process *process = new Process("process");
+    Process *p = new Process("process");
 
     // Registriamo il timestamp di arrivo (arrival_time è double, non simtime_t)
     p->setArrival_time(simTime().dbl());  

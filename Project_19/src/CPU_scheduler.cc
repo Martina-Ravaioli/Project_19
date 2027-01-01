@@ -52,11 +52,11 @@ void CPU_scheduler::handleMessage(cMessage *msg)
         } else { //se viene da uno dei gate dei processori
             int idx = msg->getArrivalGate()->getIndex();
             processor_business[idx] = false; //si libera il processore
-            // TODO salva statistiche
+
 
             if(processo->getBurst_executed()==processo->getProcess_class()) //se ha completato l'ultimo burst dato dalla classe
             {
-                //TODO salva turn around time (sim time - creation time)
+                emit(service_time,simTime().dbl() - processo->getCreationTime());// salva statistiche service time totale
                 delete processo; //il processo può uscire (delete)
             }else{ //se deve ancora fare il secondo burst (caso IO)
                 send(processo, "to_CPU");//da mandare attraverso to_CPU che va a IO
@@ -65,7 +65,7 @@ void CPU_scheduler::handleMessage(cMessage *msg)
             if(! process_queue.isEmpty()){ // se ci sono processi in coda
                 processo = nullptr; //annullo il puntatore per evitare problemi di sovrascrittura
                 processo = check_and_cast<Process*>(process_queue.pop()); //prendi un evento dalla queue
-                // TODO salva il waiting time (sim time - last entered queue)
+                emit(waiting_time,simTime().dbl() - processo->getQueue_entering_time());// salva statistiche: queuing time
                 send(processo, "to_processors", idx); //mandi il processo al processore che si è appena liberato
                 processor_business[idx] = true; //il processore diventa occupato
             }

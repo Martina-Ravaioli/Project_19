@@ -18,6 +18,8 @@ package project_19;
 simple Processor
 {
     parameters:
+		double average_CPU_burst_time @unit(ns)=default(1000 ns);	//E[D_c]
+		double average_IO_burst_time @unit(ns)=default(1000 ns);	//E[D_io] (il valore atteso non cambia fra primo e secondo burst)
 
 	gates:
 	    input in;

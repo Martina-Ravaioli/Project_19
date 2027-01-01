@@ -31,7 +31,7 @@ PROJECTRELATIVE_PATH = src
 O = $(PROJECT_OUTPUT_DIR)/$(CONFIGNAME)/$(PROJECTRELATIVE_PATH)
 
 # Object files for local .cc, .msg and .sm files
-OBJS = $O/CPU_scheduler.o $O/IO_module.o $O/JOB_generator.o $O/Processor.o $O/Process_m.o
+OBJS = $O/CPU_scheduler.o $O/Generator.o $O/IO_module.o $O/Processor.o $O/Process_m.o
 
 # Message files
 MSGFILES = \

@@ -30,7 +30,13 @@ void Processor::handleMessage(cMessage *msg)
     if(auto *processo = dynamic_cast<Process*>(msg)){
         in_execution_process = processo; //salva il processo in esecuzione
         burst_timer = new cMessage("end_of_burst");
-        scheduleAt(simTime()+processo->getBurst_duration(), burst_timer); // TODO generazione del burst tramite funzione non più nel messaggio
+        double exp = 0.0;
+        if(processo->getProcess_class()==1){
+            exp= par("average_CPU_burst_time").doubleValue();
+        } else {
+            exp= par("average_IO_burst_time").doubleValue();
+        }
+        scheduleAt(simTime()+ exponential(exp), burst_timer); //il service time viene generato da una distribuzione esponenziale
     }else if(msg->isSelfMessage()){
         in_execution_process->setBurst_executed(in_execution_process->getBurst_executed()+1);
         send(in_execution_process, "out");
