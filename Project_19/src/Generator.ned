@@ -1,3 +1,6 @@
+
+package project_19;
+
 simple Generator
 {
     parameters:

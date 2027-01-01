@@ -24,12 +24,14 @@ Define_Module(CPU_scheduler);
 
 void CPU_scheduler::initialize()
 {
-        N = getParentModule()->par("N");
-        processor_business.assign(N, false);
-        process_queue.setName("CPU_scheduler_queue");
-        if(par("policy").stdstringValue() == "scbf"){
-            process_queue.setup(comparator_SCBF);
-        }
+    N = getParentModule()->par("N");
+    processor_business.assign(N, false);
+    process_queue.setName("CPU_scheduler_queue");
+    if(par("policy").stdstringValue() == "scbf"){
+        process_queue.setup(comparator_SCBF);
+    }
+    service_time = registerSignal("service_time");
+    waiting_time = registerSignal("waiting_time");
 
 }
 

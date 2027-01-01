@@ -17,7 +17,7 @@ package project_19.simulations;
 
 import project_19.IO_module;
 import project_19.CPU_module;
-import project_19.JOB_generator;
+import project_19.Generator;
 
 
 network System
@@ -30,7 +30,7 @@ network System
         IO: IO_module {
             @display("p=381,85");
         }
-        GEN: JOB_generator {
+        GEN: Generator {
             @display("p=59,46.8");
         }
     connections: //per ora non ho messo delay, poi ci pensiamo
