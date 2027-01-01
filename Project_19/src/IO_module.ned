@@ -20,6 +20,16 @@ simple IO_module
     parameters:
       double average_service_time @unit(ns)=default(1000 ns);	//E[S]
 
+      //Signals
+      @signal[IOWaitingTime](type=double);
+      @signal[IOResponseTime](type=double);
+      @signal[IOUtilization](type=double);
+
+      //Statistic
+      @statistic[IOWaitingTimeStat](source=IOWaitingTime; record=mean;);
+      @statistic[IOResponseTimeStat](source=IOResponseTime; record=mean;);
+      @statistic[IOUtilizationStat](source=IOUtilization; record=last;); // Registro solo l'ultimo valore, l'unico emesso
+
     gates:
       input in;
       output out;

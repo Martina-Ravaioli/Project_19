@@ -25,8 +25,13 @@ namespace project_19 {
 class IO_module : public cSimpleModule
 {
   private:
+    simsignal_t IOWaitingTimeSignal_;
+    simsignal_t IOResponseTimeSignal_;
+    simsignal_t IOUtilizationSignal_;
+
     cQueue queue;
     cMessage *service_timer = nullptr;
+    double busy_time = 0;   // tempo di utilizzo totale del server IO
 
     void handleNewProcess(Process *proc);
     void handleEndBurst();
